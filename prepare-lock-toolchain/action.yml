@@ -6,9 +6,6 @@ inputs:
   package:
     required: true
     type: string
-  package-dir:
-    required: true
-    type: string
   targets:
     type: string
   components:
@@ -55,12 +52,9 @@ runs:
       if: inputs.prepare != 'stable'
       id: msrv
       shell: bash
-      env:
-        PACKAGE: ${{ inputs.package }}
-        PACKAGE_DIR: ${{ inputs.package-dir }}
       run: |
         package_dir="${PACKAGE_DIR:-$PACKAGE}"
-        version=$(grep 'rust-version =' $package_dir/Cargo.toml | cut -d '"' -f 2)
+        version=$(grep 'rust-version =' ${{ inputs.package }}/Cargo.toml | cut -d '"' -f 2)
 
         if [[ -z "$version" || "$version" == "null" ]]; then
           echo "Could not find rust-version" >&2
