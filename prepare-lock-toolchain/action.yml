@@ -53,7 +53,6 @@ runs:
       id: msrv
       shell: bash
       run: |
-        package_dir="${PACKAGE_DIR:-$PACKAGE}"
         version=$(grep 'rust-version =' ${{ inputs.package }}/Cargo.toml | cut -d '"' -f 2)
 
         if [[ -z "$version" || "$version" == "null" ]]; then
